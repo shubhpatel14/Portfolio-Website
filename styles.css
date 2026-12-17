@@ -1,0 +1,826 @@
+/* ==========================================================================
+   Portfolio Website Stylesheet
+   Palette: Navy-Blue, Steel-Blue, Charcoal & Silver
+   Faithful layout & structural recreation of the original portfolio design
+   ========================================================================== */
+
+:root {
+  /* Core Palette: Navy, Steel-Blue, Charcoal, Silver */
+  --navy-deep: #0b1b33;
+  --navy-banner: #102542;
+  --navy-primary: #1a3f70;
+  --steel-blue: #275896;
+  --steel-light: #4a7bb5;
+  --steel-muted: #7a92b0;
+  --silver-tint: #dce4ee;
+  --silver-soft: #eef2f6;
+  --silver-card: #c2cbd6;
+  --silver-border: #8fa2b8;
+  --charcoal-dark: #182230;
+  --charcoal-text: #222d3b;
+  --charcoal-muted: #3f4e61;
+  --canvas-bg: #11161e;
+  --white: #ffffff;
+
+  /* Typography */
+  --font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-script: 'Dancing Script', cursive;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--canvas-bg);
+  color: var(--charcoal-text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Main Presentation Canvas (Behance-style centered vertical pages)
+   ========================================================================== */
+.portfolio-canvas {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  background-color: var(--silver-soft);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+  position: relative;
+}
+
+/* Textured light plaster surface with top and bottom UI-matched gradient */
+.surface-light {
+  position: relative;
+  background-color: #f3f6fa;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(142, 172, 207, 0.62) 0%,
+      rgba(186, 206, 229, 0.38) 18%,
+      rgba(243, 246, 250, 0) 36%,
+      rgba(243, 246, 250, 0) 64%,
+      rgba(186, 206, 229, 0.38) 82%,
+      rgba(142, 172, 207, 0.62) 100%
+    ),
+    radial-gradient(ellipse at 50% 0%, rgba(122, 156, 196, 0.36) 0%, rgba(243, 246, 250, 0) 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(122, 156, 196, 0.36) 0%, rgba(243, 246, 250, 0) 60%),
+    radial-gradient(circle at 0% 100%, rgba(154, 176, 202, 0.42) 0%, rgba(243, 246, 250, 0) 45%),
+    radial-gradient(circle at 100% 95%, rgba(154, 176, 202, 0.42) 0%, rgba(243, 246, 250, 0) 48%);
+  overflow: hidden;
+}
+
+.surface-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.25 0 0 0 0 0.34 0 0 0 0 0.46 0 0 0 0.38 0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+.surface-light > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Textured dark navy banner */
+.surface-dark {
+  position: relative;
+  background-color: var(--navy-banner);
+  background-image:
+    radial-gradient(ellipse at 25% 30%, rgba(44, 88, 146, 0.26) 0%, transparent 60%),
+    radial-gradient(ellipse at 78% 70%, rgba(11, 25, 45, 0.55) 0%, transparent 65%),
+    linear-gradient(135deg, #0d203b 0%, #142d50 50%, #0b1b33 100%);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.surface-dark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.04 0 0 0 0 0.08 0 0 0 0 0.16 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='340' height='340' filter='url(%23d)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+.surface-dark > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   PAGE 1: Cover / Hero Section
+   ========================================================================== */
+.hero-section {
+  container-type: inline-size;
+  aspect-ratio: 1000 / 715;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(18px, 3.4vw, 40px) clamp(16px, 3.6vw, 42px) clamp(16px, 2.8vw, 32px);
+  position: relative;
+}
+
+.hero-subtitle {
+  width: 96%;
+  font-size: clamp(11px, 3.26cqi, 36.2px);
+  font-weight: 400;
+  color: var(--navy-primary);
+  text-align: center;
+  white-space: nowrap;
+  letter-spacing: 0.014em;
+  line-height: 1.15;
+  margin-bottom: clamp(4px, 0.9cqi, 10px);
+  z-index: 2;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.hero-title-wrap {
+  position: relative;
+  width: 96%;
+  height: clamp(230px, 52vw, 575px);
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  user-select: none;
+  z-index: 2;
+}
+
+.hero-portfolio-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.hero-bottom-meta {
+  width: 96%;
+  padding-right: 1.8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: clamp(6px, 1vw, 12px);
+  z-index: 2;
+}
+
+.hero-name,
+.hero-year {
+  font-size: clamp(14px, 2.05vw, 24px);
+  font-weight: 400;
+  color: var(--navy-primary);
+  letter-spacing: 0.01em;
+}
+
+/* Portrait sitting cleanly in front of T-F-O, flush with bottom edge */
+.hero-portrait-wrap {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 73%;
+  width: auto;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero-portrait {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 8px 20px rgba(11, 27, 51, 0.25));
+}
+
+/* ==========================================================================
+   PAGE 2: Moving Skills Divider Banner
+   ========================================================================== */
+.skills-divider {
+  padding: clamp(42px, 6.2vw, 72px) 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 2px solid rgba(143, 170, 201, 0.28);
+}
+
+.skills-divider-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  width: max-content;
+  animation: skillsMarqueeRight 28s linear infinite;
+  will-change: transform;
+}
+
+.skills-divider-group {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  white-space: nowrap;
+  gap: clamp(18px, 2.8vw, 34px);
+  padding-right: clamp(18px, 2.8vw, 34px);
+}
+
+.skills-divider-item {
+  font-size: clamp(20px, 3.1vw, 36px);
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+}
+
+@keyframes skillsMarqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.sparkle-star {
+  width: clamp(18px, 2.5vw, 30px);
+  height: clamp(18px, 2.5vw, 30px);
+  flex-shrink: 0;
+  fill: #8faac9;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   SHARED SECTION HEADER BANNER
+   ========================================================================== */
+.section-banner {
+  padding: clamp(28px, 4.2vw, 48px) 24px;
+  text-align: center;
+}
+
+.section-banner-title {
+  font-size: clamp(26px, 4.2vw, 46px);
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.01em;
+}
+
+/* ==========================================================================
+   PAGE 3: Introduction & Resume
+   ========================================================================== */
+.resume-body {
+  padding: clamp(32px, 5vw, 58px) clamp(24px, 5vw, 60px) clamp(44px, 6vw, 72px);
+}
+
+.resume-grid {
+  display: grid;
+  grid-template-columns: 35.5% 1fr;
+  gap: clamp(28px, 4.5vw, 54px);
+  align-items: stretch;
+}
+
+/* Left Column */
+.resume-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.resume-photo-frame {
+  width: 100%;
+  aspect-ratio: 4 / 4.85;
+  border: 1.5px solid var(--steel-blue);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(220, 228, 238, 0.52) 100%);
+  overflow: hidden;
+  padding: 20px 10px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.resume-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.resume-identity {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.resume-name {
+  font-size: clamp(20px, 2.25vw, 26px);
+  font-weight: 700;
+  color: var(--navy-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.resume-role {
+  font-size: clamp(13px, 1.4vw, 15.5px);
+  color: var(--charcoal-muted);
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+.resume-heading {
+  font-size: clamp(20px, 2.3vw, 26px);
+  font-weight: 700;
+  color: var(--navy-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.015em;
+  line-height: 1.18;
+  margin-bottom: 12px;
+}
+
+.resume-block {
+  margin-bottom: 26px;
+}
+
+.resume-block:last-child {
+  margin-bottom: 0;
+}
+
+.edu-item {
+  margin-bottom: 16px;
+  font-size: clamp(13.5px, 1.45vw, 15.5px);
+  color: var(--charcoal-text);
+  line-height: 1.45;
+}
+
+.edu-item:last-child {
+  margin-bottom: 0;
+}
+
+.edu-title {
+  font-weight: 700;
+  color: var(--charcoal-dark);
+}
+
+.resume-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: clamp(13.5px, 1.45vw, 15.5px);
+  color: var(--charcoal-text);
+  line-height: 1.42;
+}
+
+.resume-list li {
+  position: relative;
+  padding-left: 16px;
+}
+
+.resume-list li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  color: var(--navy-primary);
+  font-weight: 700;
+}
+
+/* Instagram Page Callout (fills bottom gap of left column without box) */
+.instagram-block {
+  margin-top: auto;
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.instagram-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0 6px;
+}
+
+.instagram-click-text {
+  font-family: var(--font-script);
+  font-size: clamp(34px, 3.6vw, 44px);
+  font-weight: 700;
+  color: var(--navy-primary);
+  line-height: 1.05;
+  transform: translateX(-22px) rotate(-5deg);
+}
+
+.instagram-curved-arrow {
+  width: 92px;
+  height: 68px;
+  color: var(--navy-primary);
+  margin: 4px 0 10px;
+}
+
+.instagram-logo-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  box-shadow: 0 12px 28px rgba(16, 37, 66, 0.24);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.instagram-logo-link:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 16px 34px rgba(16, 37, 66, 0.34);
+}
+
+.instagram-logo-link img {
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  display: block;
+}
+
+.instagram-handle {
+  margin-top: 12px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--navy-primary);
+  letter-spacing: 0.01em;
+}
+
+.instagram-handle:hover {
+  color: var(--steel-blue);
+  text-decoration: underline;
+}
+
+/* Right Column */
+.resume-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.hello-title {
+  font-size: clamp(28px, 3.2vw, 38px);
+  font-weight: 700;
+  color: var(--navy-primary);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.hello-copy {
+  font-size: clamp(13.5px, 1.48vw, 16px);
+  color: var(--charcoal-text);
+  line-height: 1.56;
+  margin-bottom: 12px;
+}
+
+.hello-copy strong {
+  color: var(--charcoal-dark);
+  font-weight: 700;
+}
+
+.work-exp-group {
+  margin-top: 10px;
+  margin-bottom: 18px;
+}
+
+.work-exp-group:last-child {
+  margin-bottom: 0;
+}
+
+.work-company {
+  font-size: clamp(14.5px, 1.55vw, 16.5px);
+  font-weight: 700;
+  color: var(--charcoal-dark);
+}
+
+.work-meta {
+  font-size: clamp(13.5px, 1.45vw, 15.5px);
+  color: var(--charcoal-muted);
+  margin-bottom: 6px;
+}
+
+.work-highlights {
+  font-size: clamp(13.5px, 1.45vw, 15.5px);
+  color: var(--charcoal-text);
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.work-highlights p {
+  margin-bottom: 3px;
+}
+
+/* Software Icons Row */
+.software-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(14px, 2.2vw, 24px);
+  margin-top: 6px;
+}
+
+.software-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(16, 37, 66, 0.14);
+  transition: transform 0.2s ease;
+  background: var(--white);
+}
+
+.software-icon--circle {
+  border-radius: 50%;
+}
+
+.software-icon:hover {
+  transform: translateY(-2px);
+}
+
+.software-icon img,
+.software-icon svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Get In Touch Block */
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(14px, 1.55vw, 16.5px);
+  color: var(--charcoal-dark);
+  font-weight: 500;
+}
+
+.contact-row:hover {
+  color: var(--steel-blue);
+}
+
+.contact-icon-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--navy-primary);
+  color: var(--white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   PAGE 4: Social Media Content Creation (6 Videos Grid)
+   ========================================================================== */
+.videos-showcase-wrap {
+  padding: clamp(32px, 4.8vw, 56px) clamp(20px, 4vw, 48px) clamp(44px, 6vw, 68px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3.6vw, 38px);
+}
+
+.videos-grid {
+  display: grid;
+  gap: clamp(18px, 2.6vw, 28px);
+  align-items: center;
+}
+
+.videos-grid--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.video-frame-card {
+  position: relative;
+  width: 100%;
+  border: 3px solid var(--steel-blue);
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: var(--navy-deep);
+  box-shadow:
+    0 14px 32px rgba(11, 27, 51, 0.22),
+    0 0 0 5px rgba(255, 255, 255, 0.45);
+}
+
+.showcase-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  background-color: var(--navy-deep);
+  cursor: pointer;
+}
+
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 10px 26px rgba(6, 15, 29, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.video-play-btn:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--white);
+}
+
+.video-play-btn svg {
+  width: 26px;
+  height: 26px;
+  fill: var(--navy-deep);
+  margin-left: 4px;
+}
+
+.video-frame-card.is-playing .video-play-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   PAGE 5: Thank You Footer Banner
+   ========================================================================== */
+.thankyou-section {
+  padding: clamp(56px, 8.5vw, 108px) clamp(24px, 5vw, 60px) clamp(36px, 5vw, 56px);
+  text-align: center;
+}
+
+.thankyou-title {
+  font-size: clamp(44px, 7.6vw, 88px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.05;
+  margin-bottom: 8px;
+}
+
+.thankyou-subtitle {
+  font-size: clamp(15px, 2.15vw, 25px);
+  font-weight: 400;
+  color: #dbe4ef;
+  margin-bottom: clamp(46px, 7vw, 88px);
+}
+
+.thankyou-contact-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: clamp(13.5px, 1.7vw, 19px);
+  color: #e6edf5;
+}
+
+.thankyou-contact-bar a:hover {
+  color: var(--white);
+  text-decoration: underline;
+}
+
+/* Subtle bottom footer attribution/back-to-top strip */
+.portfolio-bottom-bar {
+  background-color: #070b11;
+  color: #9ba8b8;
+  padding: 24px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.back-to-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--steel-blue);
+  color: var(--white);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.back-to-top-btn:hover {
+  background: var(--steel-light);
+  transform: translateY(-2px);
+}
+
+.bottom-bar-role {
+  font-size: 13px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.bottom-bar-year {
+  font-size: 11px;
+  color: #6b7a8c;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 820px) {
+  .hero-section {
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+
+  .hero-portrait-wrap {
+    height: 68%;
+  }
+
+  .resume-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-photo-frame {
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .instagram-block {
+    margin-top: 8px;
+    padding-top: 0;
+  }
+
+  .videos-grid--three {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .videos-grid--three {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .thankyou-contact-bar {
+    flex-direction: column;
+    align-items: center;
+  }
+}

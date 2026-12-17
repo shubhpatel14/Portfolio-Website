@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" fill="none">
+  <defs>
+    <linearGradient id="slabBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4B5563"/>
+      <stop offset="55%" stop-color="#6B7480"/>
+      <stop offset="100%" stop-color="#374151"/>
+    </linearGradient>
+    <linearGradient id="slabSurface" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8A939E"/>
+      <stop offset="100%" stop-color="#555F6B"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#slabBg)"/>
+  <!-- Perspective concrete slab & formwork -->
+  <polygon points="150,0 320,0 360,640 120,640" fill="url(#slabSurface)"/>
+  <polygon points="118,0 154,0 126,640 90,640" fill="#3B424C"/>
+  <!-- Rebar & markings on slab -->
+  <line x1="255" y1="40" x2="220" y2="620" stroke="#47515E" stroke-width="3" stroke-dasharray="14 10"/>
+  <line x1="175" y1="160" x2="170" y2="205" stroke="#D9B45B" stroke-width="2.5"/>
+  <line x1="265" y1="310" x2="262" y2="355" stroke="#D9B45B" stroke-width="2.5"/>
+  <rect x="20" y="90" width="84" height="145" rx="3" fill="#2A323D" opacity="0.7"/>
+  <rect x="18" y="340" width="76" height="190" rx="3" fill="#252C36" opacity="0.8"/>
+  <!-- Top-left Brand Crest -->
+  <g transform="translate(16, 26)">
+    <rect x="0" y="0" width="96" height="58" rx="8" fill="rgba(12, 23, 39, 0.72)"/>
+    <path d="M40 36 L40 16 L46 12 L52 16 L52 36 M32 36 L32 22 L38 19 M54 19 L60 22 L60 36" stroke="#D9B45B" stroke-width="2.4" fill="none"/>
+    <text x="48" y="49" text-anchor="middle" font-family="Poppins, sans-serif" font-size="7.5" font-weight="700" fill="#E2C478" letter-spacing="0.6">DREAM BUILD</text>
+  </g>
+  <rect width="360" height="640" fill="rgba(12, 23, 41, 0.2)"/>
+</svg>

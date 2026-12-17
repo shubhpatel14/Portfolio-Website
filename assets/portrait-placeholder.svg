@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" fill="none">
+  <defs>
+    <linearGradient id="suitGrad" x1="210" y1="270" x2="210" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3554"/>
+      <stop offset="100%" stop-color="#0E1D33"/>
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="210" y1="275" x2="210" y2="490" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E6ECF3"/>
+      <stop offset="100%" stop-color="#C8D4E3"/>
+    </linearGradient>
+    <linearGradient id="skinSilhouette" x1="210" y1="72" x2="210" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8FA4BE"/>
+      <stop offset="100%" stop-color="#607896"/>
+    </linearGradient>
+    <linearGradient id="tieGrad" x1="210" y1="295" x2="210" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E5B94"/>
+      <stop offset="100%" stop-color="#18365C"/>
+    </linearGradient>
+  </defs>
+  <!-- Subtle shadow behind person -->
+  <ellipse cx="210" cy="548" rx="145" ry="12" fill="rgba(11, 25, 44, 0.18)"/>
+  <!-- Torso / Blazer -->
+  <path d="M52 560 C55 435 78 345 128 312 L162 292 L258 292 L292 312 C342 345 365 435 368 560 Z" fill="url(#suitGrad)"/>
+  <!-- Inner Shirt V-Shape -->
+  <polygon points="164,292 256,292 210,470" fill="url(#shirtGrad)"/>
+  <!-- Collar -->
+  <polygon points="164,292 192,324 210,305" fill="#DCE5F0"/>
+  <polygon points="256,292 228,324 210,305" fill="#DCE5F0"/>
+  <!-- Tie -->
+  <polygon points="201,306 219,306 215,326 205,326" fill="#1D4478"/>
+  <polygon points="205,326 215,326 221,442 210,468 199,442" fill="url(#tieGrad)"/>
+  <!-- Blazer Lapels -->
+  <path d="M164 292 L138 330 L156 355 L146 368 L206 472 L164 292 Z" fill="#152842"/>
+  <path d="M256 292 L282 330 L264 355 L274 368 L214 472 L256 292 Z" fill="#152842"/>
+  <!-- Neck -->
+  <path d="M180 232 L240 232 L246 298 C225 310 195 310 174 298 Z" fill="#6F86A3"/>
+  <!-- Head Silhouette -->
+  <path d="M148 154 C148 98 175 74 210 74 C245 74 272 98 272 154 C272 206 244 252 210 252 C176 252 148 206 148 154 Z" fill="url(#skinSilhouette)"/>
+  <!-- Ears -->
+  <ellipse cx="145" cy="166" rx="9" ry="18" fill="#68809D"/>
+  <ellipse cx="275" cy="166" rx="9" ry="18" fill="#68809D"/>
+  <!-- Hair Silhouette -->
+  <path d="M144 150 C140 94 172 62 214 62 C256 62 280 96 276 146 C272 120 254 102 228 98 C202 94 176 104 158 124 C150 133 146 142 144 150 Z" fill="#162944"/>
+  <!-- Subtle Photo Badge -->
+  <rect x="128" y="486" width="164" height="32" rx="16" fill="rgba(14, 29, 51, 0.85)" stroke="#7F99B8" stroke-width="1.2"/>
+  <text x="210" y="506" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#E2EAF4">YOUR PHOTO HERE</text>
+</svg>
