@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1b33" />
   <title>Tirth Prajapati — Portfolio 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <main class="portfolio-canvas">
 
     <!-- ===================================================================
-         PAGE 1: COVER / HERO
+         PAGE 1: COVER / HERO + MOVING SKILLS BANNER (1 FULL SCREEN)
          =================================================================== -->
-    <section id="cover" class="hero-section surface-light" aria-label="Portfolio Cover">
+    <div id="hero-page" class="page-screen page-screen--hero">
+      <section id="cover" class="hero-section surface-light" aria-label="Portfolio Cover">
       <p class="hero-subtitle">Creative Designer &amp; Social Media Content Creator</p>
 
       <div class="hero-stage">
@@ -156,12 +158,13 @@
           <svg class="sparkle-star" viewBox="0 0 24 24"><path d="M12 0 L14.8 9.2 L24 12 L14.8 14.8 L12 24 L9.2 14.8 L0 12 L9.2 9.2 Z" /></svg>
         </div>
       </div>
-    </section>
+      </section>
+    </div>
 
     <!-- ===================================================================
-         PAGE 3: INTRODUCTION & RESUME
+         PAGE 2: INTRODUCTION & RESUME
          =================================================================== -->
-    <section id="section-1" aria-label="Introduction and Resume">
+    <section id="section-1" class="page-screen" aria-label="Introduction and Resume">
       <div class="resume-body surface-light">
         <div class="resume-grid">
           <!-- Left Column -->
@@ -376,9 +379,9 @@
     </section>
 
     <!-- ===================================================================
-         PAGE 4: SOCIAL MEDIA CONTENT CREATION (6 VIDEOS GRID)
+         PAGE 3: SOCIAL MEDIA CONTENT CREATION (6 VIDEOS GRID)
          =================================================================== -->
-    <section id="section-2" aria-label="Social Media Content Creation">
+    <section id="section-2" class="page-screen" aria-label="Social Media Content Creation">
       <header class="section-banner surface-dark">
         <h2 class="section-banner-title">Social Media Content Creation</h2>
       </header>
@@ -386,7 +389,7 @@
       <div class="videos-showcase-wrap surface-light">
         <!-- Row 1: 3 Portrait Reels -->
         <div class="videos-grid videos-grid--three">
-          <div class="video-frame-card" style="aspect-ratio: 9 / 16;">
+          <div class="video-frame-card video-frame-card--portrait" style="aspect-ratio: 9 / 16;">
             <video
               class="showcase-video"
               src="assets/videos/video1tirth.mp4#t=0.5"
@@ -398,7 +401,7 @@
             </button>
           </div>
 
-          <div class="video-frame-card" style="aspect-ratio: 9 / 16;">
+          <div class="video-frame-card video-frame-card--portrait" style="aspect-ratio: 9 / 16;">
             <video
               class="showcase-video"
               src="assets/videos/video2.mp4#t=0.5"
@@ -410,7 +413,7 @@
             </button>
           </div>
 
-          <div class="video-frame-card" style="aspect-ratio: 9 / 16;">
+          <div class="video-frame-card video-frame-card--portrait" style="aspect-ratio: 9 / 16;">
             <video
               class="showcase-video"
               src="assets/videos/video6.mp4#t=0.5"
@@ -465,26 +468,28 @@
     </section>
 
     <!-- ===================================================================
-         PAGE 5: THANK YOU BANNER & FOOTER
+         PAGE 4: THANK YOU BANNER & FOOTER
          =================================================================== -->
-    <footer id="thank-you" class="thankyou-section surface-dark" aria-label="Thank you and contact">
-      <h2 class="thankyou-title">Thank you</h2>
-      <p class="thankyou-subtitle">For your time and interest in my work</p>
+    <div id="footer-page" class="page-screen page-screen--footer">
+      <footer id="thank-you" class="thankyou-section surface-dark" aria-label="Thank you and contact">
+        <h2 class="thankyou-title">Thank you</h2>
+        <p class="thankyou-subtitle">For your time and interest in my work</p>
 
-      <div class="thankyou-contact-bar">
-        <span>WhatsApp: <a href="https://wa.me/919106384362" target="_blank" rel="noopener noreferrer">+91 9106384362</a></span>
-        <span>Gmail: <a href="mailto:tirthprajapati94263@gmail.com">tirthprajapati94263@gmail.com</a></span>
+        <div class="thankyou-contact-bar">
+          <span>WhatsApp: <a href="https://wa.me/919106384362" target="_blank" rel="noopener noreferrer">+91 9106384362</a></span>
+          <span>Gmail: <a href="mailto:tirthprajapati94263@gmail.com">tirthprajapati94263@gmail.com</a></span>
+        </div>
+      </footer>
+
+      <div class="portfolio-bottom-bar">
+        <button class="back-to-top-btn" id="backToTopBtn" type="button" aria-label="Back to top">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6"/>
+          </svg>
+        </button>
+        <p class="bottom-bar-role">Creative Designer and Social Media Content Creator</p>
+        <p class="bottom-bar-year">Portfolio 2026 &bull; Tirth Prajapati</p>
       </div>
-    </footer>
-
-    <div class="portfolio-bottom-bar">
-      <button class="back-to-top-btn" id="backToTopBtn" type="button" aria-label="Back to top">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 15l-6-6-6 6"/>
-        </svg>
-      </button>
-      <p class="bottom-bar-role">Creative Designer and Social Media Content Creator</p>
-      <p class="bottom-bar-year">Portfolio 2026 &bull; Tirth Prajapati</p>
     </div>
   </main>
 

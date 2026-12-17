@@ -38,6 +38,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
   font-size: 16px;
 }
 
@@ -53,6 +54,12 @@ body {
 img {
   display: block;
   max-width: 100%;
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -135,31 +142,47 @@ a {
   z-index: 1;
 }
 
+/* Full-screen page containers (one page at a time fits the viewport) */
+.page-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-screen--hero {
+  height: 100vh;
+  height: 100dvh;
+}
+
 /* ==========================================================================
    PAGE 1: Cover / Hero Section
    ========================================================================== */
 .hero-section {
   container-type: inline-size;
-  aspect-ratio: 1000 / 715;
-  min-height: 440px;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  padding: clamp(18px, 3.4vw, 40px) clamp(16px, 3.6vw, 42px) clamp(16px, 2.8vw, 32px);
+  justify-content: center;
+  padding: clamp(14px, 3cqi, 34px) clamp(12px, 3.6cqi, 42px) clamp(14px, 2.4cqi, 28px);
   position: relative;
 }
 
 .hero-subtitle {
   width: 96%;
-  font-size: clamp(11px, 3.26cqi, 36.2px);
+  flex-shrink: 0;
+  font-size: clamp(10.5px, 3.24cqi, 36.2px);
   font-weight: 400;
   color: var(--navy-primary);
   text-align: center;
   white-space: nowrap;
   letter-spacing: 0.014em;
   line-height: 1.15;
-  margin-bottom: clamp(4px, 0.9cqi, 10px);
+  margin-bottom: clamp(6px, 1.1cqi, 12px);
   z-index: 2;
 }
 
@@ -167,16 +190,18 @@ a {
   position: relative;
   width: 100%;
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
 }
 
 .hero-title-wrap {
   position: relative;
   width: 96%;
-  height: clamp(230px, 52vw, 575px);
+  aspect-ratio: 942 / 565;
+  max-height: calc(100% - 48px);
   display: flex;
   justify-content: center;
   align-items: stretch;
@@ -193,30 +218,31 @@ a {
 
 .hero-bottom-meta {
   width: 96%;
+  flex-shrink: 0;
   padding-right: 1.8%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: clamp(6px, 1vw, 12px);
-  z-index: 2;
+  margin-top: clamp(8px, 1.3cqi, 14px);
+  z-index: 5;
 }
 
 .hero-name,
 .hero-year {
-  font-size: clamp(14px, 2.05vw, 24px);
+  font-size: clamp(12px, 2.35cqi, 24px);
   font-weight: 400;
   color: var(--navy-primary);
   letter-spacing: 0.01em;
 }
 
-/* Portrait sitting cleanly in front of T-F-O, flush with bottom edge */
+/* Portrait anchored flush to bottom of cover section */
 .hero-portrait-wrap {
   position: absolute;
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  height: 73%;
-  width: auto;
+  height: 70%;
+  width: 50cqi;
   z-index: 4;
   display: flex;
   align-items: flex-end;
@@ -225,9 +251,10 @@ a {
 }
 
 .hero-portrait {
-  height: 100%;
+  max-height: 100%;
+  max-width: 100%;
   width: auto;
-  max-width: none;
+  height: auto;
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 8px 20px rgba(11, 27, 51, 0.25));
@@ -237,7 +264,8 @@ a {
    PAGE 2: Moving Skills Divider Banner
    ========================================================================== */
 .skills-divider {
-  padding: clamp(42px, 6.2vw, 72px) 0;
+  flex-shrink: 0;
+  padding: clamp(22px, 4.2vh, 52px) 0;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -308,10 +336,14 @@ a {
    PAGE 3: Introduction & Resume
    ========================================================================== */
 .resume-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
   padding: clamp(32px, 5vw, 58px) clamp(24px, 5vw, 60px) clamp(44px, 6vw, 72px);
 }
 
 .resume-grid {
+  width: 100%;
   display: grid;
   grid-template-columns: 35.5% 1fr;
   gap: clamp(28px, 4.5vw, 54px);
@@ -601,9 +633,11 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: clamp(14px, 1.55vw, 16.5px);
+  min-height: 40px;
+  font-size: clamp(13.5px, 1.55vw, 16.5px);
   color: var(--charcoal-dark);
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 .contact-row:hover {
@@ -626,6 +660,8 @@ a {
    PAGE 4: Social Media Content Creation (6 Videos Grid)
    ========================================================================== */
 .videos-showcase-wrap {
+  flex: 1;
+  justify-content: center;
   padding: clamp(32px, 4.8vw, 56px) clamp(20px, 4vw, 48px) clamp(44px, 6vw, 68px);
   display: flex;
   flex-direction: column;
@@ -703,6 +739,10 @@ a {
    PAGE 5: Thank You Footer Banner
    ========================================================================== */
 .thankyou-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   padding: clamp(56px, 8.5vw, 108px) clamp(24px, 5vw, 60px) clamp(36px, 5vw, 56px);
   text-align: center;
 }
@@ -784,20 +824,38 @@ a {
    ========================================================================== */
 @media (max-width: 820px) {
   .hero-section {
+    justify-content: center;
+    padding: clamp(20px, 3.5dvh, 36px) 12px clamp(16px, 2.5dvh, 24px);
+  }
+
+  .hero-subtitle {
+    margin-bottom: clamp(10px, 1.8dvh, 18px);
+  }
+
+  .hero-stage {
+    flex: 0 1 auto;
+    justify-content: center;
+  }
+
+  .hero-title-wrap {
     aspect-ratio: auto;
-    min-height: 360px;
+    height: clamp(280px, 55dvh, 540px);
+    max-height: none;
   }
 
   .hero-portrait-wrap {
-    height: 68%;
+    bottom: 0;
+    height: 54%;
+    width: 50cqi;
   }
 
   .resume-grid {
     grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .resume-photo-frame {
-    max-width: 300px;
+    max-width: 250px;
     margin-left: auto;
     margin-right: auto;
   }
@@ -805,6 +863,8 @@ a {
   .instagram-block {
     margin-top: 8px;
     padding-top: 0;
+    align-items: center;
+    text-align: center;
   }
 
   .videos-grid--three {
@@ -813,14 +873,71 @@ a {
 }
 
 @media (max-width: 540px) {
+  .resume-body {
+    padding: 26px 18px 36px;
+  }
+
+  .resume-heading {
+    font-size: 19px;
+  }
+
+  .hello-title {
+    font-size: 26px;
+  }
+
+  .software-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 340px;
+  }
+
+  .software-icon {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .videos-showcase-wrap {
+    padding: 24px 18px 38px;
+    gap: 22px;
+  }
+
   .videos-grid--three {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
-}
 
-@media (max-width: 600px) {
+  .video-frame-card--portrait {
+    max-width: 285px;
+    margin: 0 auto;
+  }
+
+  .video-play-btn {
+    width: 58px;
+    height: 58px;
+  }
+
+  .video-play-btn svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .thankyou-section {
+    padding: 44px 18px 32px;
+  }
+
+  .thankyou-subtitle {
+    margin-bottom: 36px;
+  }
+
   .thankyou-contact-bar {
     flex-direction: column;
     align-items: center;
+    gap: 12px;
+  }
+
+  .thankyou-contact-bar a {
+    overflow-wrap: anywhere;
   }
 }
